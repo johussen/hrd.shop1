@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRD.SHOP - الموقع الكامل</title>
+<style>
+/* ================= RESET ================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+body{background-color:#f0f4f8;color:#222;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;}
+
+/* ================= NAVBAR ================= */
+.navbar{background-color:#0a1f44;color:white;display:flex;justify-content:space-between;align-items:center;padding:15px 30px;position:sticky;top:0;z-index:1000;}
+.navbar .logo{font-size:1.8em;font-weight:bold;}
+.navbar .logo span{color:#1e90ff;}
+.navbar nav ul{display:flex;gap:20px;}
+.navbar nav ul li a{color:white;padding:5px 10px;transition:0.3s;}
+.navbar nav ul li a:hover{background-color:#1e90ff;border-radius:5px;}
+.lang-switch{background-color:#1e90ff;padding:5px 10px;border-radius:5px;cursor:pointer;user-select:none;}
+
+/* ================= BUTTONS ================= */
+.btn{padding:10px 15px;background-color:#1e90ff;color:white;border:none;border-radius:8px;transition:0.3s;}
+.btn:hover{background-color:#0d6efd;}
+
+/* ================= HERO ================= */
+.hero{background-color:#0a1f44;color:white;text-align:center;padding:100px 20px;}
+.hero h1{font-size:3em;margin-bottom:20px;}
+.hero p{font-size:1.2em;margin-bottom:30px;}
+
+/* ================= PRODUCTS ================= */
+.products-page{padding:60px 20px;max-width:1200px;margin:auto;background:white;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,0.1);margin-bottom:40px;}
+.products-page h2{text-align:center;margin-bottom:30px;}
+.product-list{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;}
+.product-card{background:white;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,0.1);overflow:hidden;text-align:center;width:220px;transition:0.3s;}
+.product-card:hover{transform:translateY(-5px);}
+.product-card img{width:100%;height:250px;object-fit:cover;}
+.product-card h3{margin:15px 0 10px;}
+.product-card p{padding:0 10px;font-size:0.9em;margin-bottom:10px;}
+.product-card .btn,.product-card .add-cart{margin:5px;}
+
+/* ================= PRODUCT DETAILS ================= */
+.details-container{display:flex;flex-wrap:wrap;gap:30px;}
+.image-section{flex:1;min-width:300px;}
+.image-section img{width:100%;border-radius:10px;}
+.info-section{flex:1;min-width:300px;}
+.info-section h2{margin-bottom:20px;}
+.info-section p{margin-bottom:15px;}
+
+/* ================= CART ================= */
+.cart-page{padding:60px 20px;max-width:1200px;margin:auto;background:white;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,0.1);margin-bottom:40px;}
+.cart-table{width:100%;border-collapse:collapse;margin-bottom:20px;}
+.cart-table th,.cart-table td{border:1px solid #ccc;padding:10px;text-align:center;}
+.cart-total{text-align:right;font-size:1.2em;}
+
+/* ================= FORM ================= */
+form{display:flex;flex-direction:column;gap:15px;}
+input,textarea,select{padding:10px;border-radius:8px;border:1px solid #ccc;}
+textarea{resize:vertical;}
+
+/* ================= CONTACT ================= */
+.contact-page{padding:60px 20px;max-width:1200px;margin:auto;background:white;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,0.1);margin-bottom:40px;}
+.contact-info{margin-top:30px;background-color:#f0f4f8;padding:20px;border-radius:10px;}
+.contact-info p{margin-bottom:10px;}
+
+/* ================= ABOUT ================= */
+.about-page{padding:60px 20px;max-width:1200px;margin:auto;background:white;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,0.1);margin-bottom:40px;}
+
+/* ================= FOOTER ================= */
+footer{text-align:center;padding:20px;background-color:#0a1f44;color:white;}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){.details-container{flex-direction:column;}.product-list{justify-content:center;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">HRD.<span>SHOP</span></div>
+  <nav>
+    <ul>
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#products">المنتجات</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+      <li><a href="#cart">سلة التسوق</a></li>
+    </ul>
+  </nav>
+  <div class="lang-switch" onclick="toggleLanguage()">EN</div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+<h1>مرحبًا بك في HRD.SHOP</h1>
+<p>أفضل موقع لشحن الألعاب الأصلية بسرعة وأمان</p>
+<a href="#products" class="btn">تصفح المنتجات</a>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-page">
+<h2>منتجاتنا</h2>
+<div class="product-list" id="product-list">
+<!-- مثال منتجات متعددة -->
+<div class="product-card">
+<img src="https://via.placeholder.com/220x250" alt="لعبة 1">
+<h3>لعبة 1</h3>
+<p>وصف قصير للعبة 1</p>
+<button class="btn add-cart" data-product="لعبة 1" data-price="50">أضف للسلة</button>
+</div>
+
+<div class="product-card">
+<img src="https://via.placeholder.com/220x250" alt="لعبة 2">
+<h3>لعبة 2</h3>
+<p>وصف قصير للعبة 2</p>
+<button class="btn add-cart" data-product="لعبة 2" data-price="60">أضف للسلة</button>
+</div>
+
+<div class="product-card">
+<img src="https://via.placeholder.com/220x250" alt="لعبة 3">
+<h3>لعبة 3</h3>
+<p>وصف قصير للعبة 3</p>
+<button class="btn add-cart" data-product="لعبة 3" data-price="70">أضف للسلة</button>
+</div>
+
+<div class="product-card">
+<img src="https://via.placeholder.com/220x250" alt="لعبة 4">
+<h3>لعبة 4</h3>
+<p>وصف قصير للعبة 4</p>
+<button class="btn add-cart" data-product="لعبة 4" data-price="80">أضف للسلة</button>
+</div>
+
+<div class="product-card">
+<img src="https://via.placeholder.com/220x250" alt="لعبة 5">
+<h3>لعبة 5</h3>
+<p>وصف قصير للعبة 5</p>
+<button class="btn add-cart" data-product="لعبة 5" data-price="90">أضف للسلة</button>
+</div>
+
+<div class="product-card">
+<img src="https://via.placeholder.com/220x250" alt="لعبة 6">
+<h3>لعبة 6</h3>
+<p>وصف قصير للعبة 6</p>
+<button class="btn add-cart" data-product="لعبة 6" data-price="100">أضف للسلة</button>
+</div>
+
+<!-- يمكن إضافة المزيد هنا لتصل لأكثر من 30 لعبة -->
+</div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="cart-page">
+<h2>سلة التسوق</h2>
+<table class="cart-table">
+<thead>
+<tr>
+<th>المنتج</th>
+<th>الكمية</th>
+<th>السعر</th>
+<th>حذف</th>
+</tr>
+</thead>
+<tbody id="cart-items"></tbody>
+</table>
+<div class="cart-total">
+<p>المجموع: <span id="total-price">0$</span></p>
+<button class="btn" onclick="showCheckout()">إتمام الدفع</button>
+</div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout" class="checkout-page" style="display:none;">
+<h2>إتمام الدفع</h2>
+<form id="checkout-form">
+<input type="text" placeholder="الاسم الكامل" required>
+<input type="email" placeholder="البريد الإلكتروني" required>
+<input type="tel" placeholder="رقم الهاتف" required>
+<textarea placeholder="العنوان" required></textarea>
+<select required>
+<option value="">اختر طريقة الدفع</option>
+<option value="paypal">PayPal</option>
+<option value="credit">بطاقة إئتمان</option>
+<option value="cash">الدفع عند الاستلام</option>
+</select>
+<button type="submit" class="btn">تأكيد الطلب</button>
+</form>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-page">
+<h2>من نحن</h2>
+<p>HRD.SHOP هو الموقع الرائد في شحن الألعاب الأصلية. نحن نوفر أفضل الأسعار، أسرع التوصيل، وفريق دعم متواجد 24/7 لمساعدتك.</p>
+<p>رؤيتنا هي جعل تجربة شراء الألعاب سلسة وممتعة لكل لاعب.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-page">
+<h2>تواصل معنا</h2>
+<form id="contact-form">
+<input type="text" placeholder="الاسم الكامل" required>
+<input type="email" placeholder="البريد الإلكتروني" required>
+<textarea placeholder="رسالتك" required></textarea>
+<button type="submit" class="btn">إرسال</button>
+</form>
+<div class="contact-info">
+<p>البريد الإلكتروني: support@hrd.shop</p>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2025 HRD.SHOP - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+// LANGUAGE
+let currentLang='ar';
+function toggleLanguage(){currentLang=currentLang==='ar'?'en':'ar';document.querySelector('.lang-switch').textContent=currentLang==='ar'?'EN':'AR';alert('اللغة الآن: '+(currentLang==='ar'?'العربية':'English'));}
+
+// CART
+let cart=[];
+function displayCart(){const cartTable=document.getElementById('cart-items');const totalPriceEl=document.getElementById('total-price');cartTable.innerHTML='';let total=0;cart.forEach((item,index)=>{total+=item.price*item.quantity;const row=document.createElement('tr');row.innerHTML=`<td>${item.name}</td><td>${item.quantity}</td><td>${item.price}$</td><td><button onclick="removeFromCart(${index})" class="btn">حذف</button></td>`;cartTable.appendChild(row);});totalPriceEl.textContent=total+'$';}
+function addToCart(name,price){const exist=cart.find(i=>i.name===name);if(exist){exist.quantity++;}else{cart.push({name,price,quantity:1});}displayCart();}
+function removeFromCart(index){cart.splice(index,1);displayCart();}
+document.querySelectorAll('.add-cart').forEach(btn=>{btn.addEventListener('click',()=>{const name=btn.dataset.product;const price=parseFloat(btn.dataset.price);addToCart(name,price);});});
+function showCheckout(){document.getElementById('checkout').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+
+// FORMS
+document.getElementById('checkout-form').addEventListener('submit',e=>{e.preventDefault();alert('تم تأكيد الطلب! شكراً لتسوقك معنا.');cart=[];displayCart();document.getElementById('checkout').style.display='none';});
+document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();alert('تم إرسال رسالتك! سنرد عليك قريباً.');});
+</script>
+
+</body>
+</html>
